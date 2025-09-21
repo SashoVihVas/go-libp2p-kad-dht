@@ -35,7 +35,7 @@ type (
 		connectTimeout       time.Duration
 		queryTimeout         time.Duration
 		host                 host.Host
-		dhtRPC               *pb.ProtocolMessenger
+		DhtRPC               *pb.ProtocolMessenger
 		dialAddressExtendDur time.Duration
 	}
 )
@@ -62,7 +62,7 @@ func NewDefaultCrawler(host host.Host, opts ...Option) (*DefaultCrawler, error) 
 		connectTimeout:       o.connectTimeout,
 		queryTimeout:         3 * o.connectTimeout,
 		host:                 host,
-		dhtRPC:               pm,
+		DhtRPC:               pm,
 		dialAddressExtendDur: o.dialAddressExtendDur,
 	}, nil
 }
@@ -249,7 +249,7 @@ func (c *DefaultCrawler) queryPeer(ctx context.Context, nextPeer peer.ID) *query
 		if err != nil {
 			panic(err)
 		}
-		peers, err := c.dhtRPC.GetClosestPeers(ctx, nextPeer, generatePeer)
+		peers, err := c.DhtRPC.GetClosestPeers(ctx, nextPeer, generatePeer)
 		if err != nil {
 			logger.Debugf("error finding data on peer %v with cpl %d : %v", nextPeer, cpl, err)
 			retErr = err
